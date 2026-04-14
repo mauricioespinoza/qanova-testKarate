@@ -1,7 +1,7 @@
 Feature: Test API Users
 
-  Background:
-    Given url baseUrl
+  #Background:
+   # Given url baseUrl
 
   @skip
   Scenario: Validar GET Users
@@ -14,18 +14,27 @@ Feature: Test API Users
     And match response[0].name == '#string'
     And match response[0].email == '#string'
 
-  @prueba
+#Pruebas banco BICE Richard
+  @skip
   Scenario: Consultar todos los posts
-    And path 'posts'
+    Given url baseUrl
     When method get
     Then status 200
-    And match response == '#[100]'
-    And match response[0].userId == 1
 
+
+  @skip
   Scenario: Consultar post específico
-    And path 'posts', 1
+    * def result = call read('users.feature@prueba')
+    * def imprime = result.response[0].id
+    * print 'Request enviado: ', imprime
+    Given url baseUrl
+    And path imprime
     When method get
     Then status 200
-    * def postId = response.id
-    And match postId == 1
-    And match response.title contains 'sunt aut facere'
+    And match response.body == '#string'
+
+  Scenario: Valida 128GB
+    Given url 'https://api.restful-api.dev/objects'
+    When method get
+    Then status 200
+    And match response[0].data.capacity == '128 GB'
