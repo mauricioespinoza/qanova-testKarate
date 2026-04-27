@@ -1,0 +1,61 @@
+plugins {
+    id 'java'
+    id 'scala'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    karateVersion = '1.3.1'
+    scalaVersion = '2.13.12'
+}
+
+dependencies {
+    testImplementation 'com.intuit.karate:karate-junit5:1.3.1'
+    // Source: https://mvnrepository.com/artifact/com.intuit.karate/karate-gatling
+    implementation("com.intuit.karate:karate-gatling:1.3.1")
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    testImplementation "io.gatling:gatling-core:3.7.6"
+    testImplementation "io.gatling:gatling-http:3.7.6"
+
+    testImplementation "org.scala-lang:scala-library:2.13.10"
+}
+
+sourceSets {
+    test {
+        scala {
+            srcDirs = ['src/test/scala']
+        }
+        java {
+            srcDirs = ['src/test/java']
+        }
+        resources {
+            srcDirs = ['src/test/resources', 'src/test/java', 'src/test/scala']
+            exclude '**/*.java', '**/*.scala'
+        }
+    }
+}
+
+test {
+    useJUnitPlatform()
+    systemProperty "karate.options", System.getProperty("karate.options")
+    systemProperty "karate.env", System.getProperty("karate.env")
+    outputs.upToDateWhen { false }
+}
+
+
+//Implemento gatling
+tasks.register('gatlingRun', JavaExec) {
+    group = 'verification'
+    description = 'Ejecuta performance con Karate + Gatling'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'io.gatling.app.Gatling'
+    args = ['-s', 'performance.UsersSimulation', '-rf', 'build/reports/gatling']
+}
+
