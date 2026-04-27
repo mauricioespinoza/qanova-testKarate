@@ -1,7 +1,7 @@
 Feature: Test API Users
 
-  #Background:
-   # Given url baseUrl
+  Background:
+   Given url baseUrl
 
   @skip
   Scenario: Validar GET Users
@@ -15,14 +15,12 @@ Feature: Test API Users
     And match response[0].email == '#string'
 
 #Pruebas banco BICE Richard
-  @skip
+  @prueba
   Scenario: Consultar todos los posts
     Given url baseUrl
     When method get
     Then status 200
 
-
-  @skip
   Scenario: Consultar post específico
     * def result = call read('users.feature@prueba')
     * def imprime = result.response[0].id
